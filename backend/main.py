@@ -24,9 +24,14 @@ app = FastAPI(title='Testing Brain Backend')
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=['*'],
-    allow_methods=['*'],
-    allow_headers=['*'],
+    allow_origins=[
+        "https://oceanai-vvrfdybgrlbf79rramefzk.streamlit.app",
+        "http://localhost:8501",
+        "*"  # Remove this in production, only for testing
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
