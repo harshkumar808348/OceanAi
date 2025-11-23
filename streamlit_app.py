@@ -7,7 +7,7 @@ import time
 
 session = requests.Session()
 session.trust_env = False
-BACKEND = st.sidebar.text_input('Backend base URL', value='http://127.0.0.1:8000')
+BACKEND = st.sidebar.text_input('Backend base URL', value='https://oceanai-0kd6.onrender.com')
 
 # Initialize session state for tracking backend health
 if 'backend_checked' not in st.session_state:
