@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+streamlit
+requests
+scikit-learn
+beautifulsoup4
+lxml
+python-multipart
+selenium
+webdriver-manager
+pymupdf
+python-dotenv
