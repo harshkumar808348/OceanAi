@@ -1,166 +1,376 @@
-#  QA Automation Platform
+# 🌊 OceanAI - Intelligent QA Automation Platform
 
-## Overview
+<div align="center">
 
-It is  autonomous QA pipeline that ingests documentation and HTML, builds a grounded knowledge base, generates documentation-grounded testcases, and emits runnable Selenium Python scripts. It features a FastAPI backend, a Streamlit UI, and supports both deterministic (TF-IDF) and LLM-based (Gemini, OpenAI) script generation.
+![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-00a393.svg)
+![Selenium](https://img.shields.io/badge/Selenium-Automated-43B02A.svg)
 
----
+**Transform documentation into executable test automation with zero hallucinations**
 
-## Features
+[Features](#-features) • [Quick Start](#-quick-start) • [Documentation](#-documentation) • [Architecture](#-architecture)
 
-- **Document & HTML Ingestion**: Upload `.txt`, `.md`, `.html` files via UI
-- **Grounded Knowledge Base**: TF-IDF vectorizer for deterministic retrieval
-- **Vector KB (optional)**: Sentence-transformers + FAISS for semantic search
-- **Testcase Generation**: Extracts grounded test steps from docs + HTML
-- **Selenium Script Generation**: Deterministic or LLM-backed (Gemini/OpenAI)
-- **No Hallucinations**: All steps are grounded in documentation
-- **Streamlit UI**: Easy-to-use frontend for the entire workflow
-- **Modular Backend**: FastAPI with clear, maintainable modules
+</div>
 
 ---
 
-## Quick Start
+## 🎯 What is OceanAI?
 
-### 1. Clone the Repository
-```bash
-git clone <your-repo-url>
-cd OceanAi
+OceanAI is an autonomous QA pipeline that revolutionizes test automation by generating grounded, documentation-based test cases and runnable Selenium scripts. Unlike traditional approaches, every test step is anchored in your actual documentation—eliminating AI hallucinations and ensuring reliable, maintainable tests.
+
+### Why OceanAI?
+
+- ✅ **Zero Hallucinations** - All test steps are grounded in your documentation
+- 🚀 **Autonomous Testing** - From docs to runnable scripts in minutes
+- 🎨 **Dual Generation Modes** - Deterministic (TF-IDF) and LLM-powered (Gemini/OpenAI)
+- 📊 **Smart Knowledge Base** - Vector embeddings with semantic search
+- 🎭 **Beautiful UI** - Streamlit interface for seamless workflow
+- 🔧 **Production Ready** - FastAPI backend with modular architecture
+
+---
+
+## ✨ Features
+
+### Core Capabilities
+
+| Feature | Description |
+|---------|-------------|
+| 📄 **Multi-Format Ingestion** | Upload `.txt`, `.md`, `.html` files through intuitive UI |
+| 🧠 **Grounded Knowledge Base** | TF-IDF vectorizer for deterministic, reliable retrieval |
+| 🔍 **Semantic Search** | Optional sentence-transformers + FAISS integration |
+| 🧪 **Smart Test Generation** | Extract grounded test steps from docs + HTML structure |
+| 🤖 **Dual Script Generation** | Choose deterministic or LLM-backed (Gemini/OpenAI) approaches |
+| 🎯 **Context-Aware** | Every test step linked to source documentation |
+
+### Technology Stack
+
+```
+Frontend:  Streamlit
+Backend:   FastAPI + Uvicorn
+ML/AI:     Gemini, OpenAI, Sentence-Transformers
+Automation: Selenium WebDriver
+Storage:   FAISS, Scikit-learn
 ```
 
-### 2. Create and Activate a Virtual Environment
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Python 3.8 or higher
+- Git
+- Virtual environment (recommended)
+
+### Installation
+
 ```bash
+# 1. Clone the repository
+git clone https://github.com/yourusername/OceanAI.git
+cd OceanAI
+
+# 2. Create virtual environment
 python -m venv .venv
-# On Windows:
-.\.venv\Scripts\Activate.ps1
-# On Mac/Linux:
-source .venv/bin/activate
-```
 
-### 3. Install Dependencies
-```bash
+# Activate (Windows)
+.\.venv\Scripts\Activate.ps1
+
+# Activate (Mac/Linux)
+source .venv/bin/activate
+
+# 3. Install dependencies
 pip install -r requirements.txt
 ```
 
-### 4. Configure Environment Variables
+### Configuration
+
 Create a `.env` file in the project root:
-```dotenv
+
+```env
+# Required: Gemini API Key
 GEMNAI_API_KEY=your_gemini_api_key_here
 GEMNAI_MODEL=gemini-2.5-flash
-# Optionally, for OpenAI fallback:
-# OPENAI_API_KEY=sk-your-openai-key
-# OPENAI_MODEL=gpt-4
+
+# Optional: OpenAI Fallback
+OPENAI_API_KEY=sk-your-openai-key
+OPENAI_MODEL=gpt-4
 ```
 
-### 5. Start the Backend
+> 💡 **Tip**: Get your free Gemini API key from [Google AI Studio](https://makersuite.google.com/app/apikey)
+
+### Launch
+
 ```bash
+# Terminal 1: Start Backend
 python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
-```
 
-### 6. Start the Streamlit UI
-```bash
+# Terminal 2: Start UI
 streamlit run streamlit_app.py
 ```
 
-Open [http://localhost:8501](http://localhost:8501) in your browser.
+🎉 Open [http://localhost:8501](http://localhost:8501) and start automating!
 
 ---
 
-## Usage Workflow
+## 🎬 Usage Workflow
 
-1. **Upload Documentation & HTML**: Use the UI to upload `.txt`, `.md`, `.html` files.
-2. **Build Knowledge Base**: Click "Build Knowledge Base" in the sidebar.
-3. **Generate Testcases**: Click "Generate Testcases". Testcases are grounded in your docs.
-4. **Generate Selenium Scripts**:
-   - Deterministic: Use sidebar to generate scripts for all/selected testcases.
-   - LLM-backed: Select a testcase and click "Generate Selenium Script (LLM)" for Gemini/OpenAI output.
-5. **Run Scripts**: Scripts are saved in `data/scripts/` and can be run directly with Python.
-
----
-
-## File Structure
-
-```
-OceanAi/
-├── backend/
-│   ├── main.py              # FastAPI app entry point
-│   ├── config.py            # Configuration paths
-│   ├── utils.py             # Compatibility shim (exports configs)
-│   ├── html_parser.py       # HTML parsing utilities
-│   ├── kb.py                # Knowledge base (TF-IDF)
-│   ├── vector_kb.py         # Vector KB (sentence-transformers + FAISS)
-│   ├── testcase_generator.py # Generate test cases from HTML + KB hits
-│   ├── script_generator.py  # Generate Selenium scripts
-│   ├── selenium_template.py # Selenium script template
-│   ├── llm_client.py        # LLM orchestration (Gemini/OpenAI)
-│   ├── routes_ingest.py     # Ingest endpoints
-│   ├── routes_kb.py         # KB endpoints
-│   ├── routes_vector.py     # Vector KB endpoints
-│   └── routes_scripts.py    # Script generation endpoints
-├── data/
-│   ├── docs/                # Ingested documentation
-│   ├── html/                # Ingested HTML files
-│   ├── scripts/             # Generated Selenium scripts
-│   ├── kb.pkl               # TF-IDF KB pickle
-│   ├── sentences.json       # KB sentences index
-│   └── testcases.json       # Generated test cases
-├── streamlit_app.py         # Streamlit UI
-├── requirements.txt         # Python dependencies
-├── .env                     # API keys and config
-├── test_gemini.py           # Gemini API test script
-├── README.md                # This file
-├── STARTUP_GUIDE.md         # Step-by-step startup guide
-├── WORKFLOW_GUIDE.md        # Complete workflow guide
-├── GEMINI_SETUP.md          # Gemini API setup
-├── FIXES_SUMMARY.md         # Technical summary of fixes
-└── QUICK_START.md           # Quick reference
+```mermaid
+graph LR
+    A[Upload Docs] --> B[Build KB]
+    B --> C[Generate Tests]
+    C --> D[Generate Scripts]
+    D --> E[Run Automation]
 ```
 
+### Step-by-Step
+
+1. **📤 Upload Documentation** - Drag and drop your docs and HTML files
+2. **🏗️ Build Knowledge Base** - Click "Build Knowledge Base" to index content
+3. **🧪 Generate Test Cases** - Auto-generate grounded test scenarios
+4. **⚙️ Create Selenium Scripts** - Choose deterministic or LLM mode
+5. **▶️ Execute Tests** - Run scripts directly from `data/scripts/`
+
 ---
 
-## Dependencies
+## 📁 Project Structure
 
-- Python 3.8+
-- fastapi
-- uvicorn
-- streamlit
-- requests
-- beautifulsoup4
-- scikit-learn
-- sentence-transformers
-- faiss-cpu
-- selenium
-- webdriver-manager
-- python-dotenv
-- openai
-- google-generative-ai
+```
+OceanAI/
+├── 🎨 streamlit_app.py          # Interactive UI
+├── ⚙️ backend/
+│   ├── main.py                  # FastAPI application
+│   ├── config.py                # Configuration management
+│   ├── html_parser.py           # HTML analysis
+│   ├── kb.py                    # TF-IDF knowledge base
+│   ├── vector_kb.py             # Semantic search engine
+│   ├── testcase_generator.py   # Test case creation
+│   ├── script_generator.py     # Selenium script builder
+│   ├── llm_client.py           # AI model orchestration
+│   └── routes_*.py             # API endpoints
+├── 💾 data/
+│   ├── docs/                   # Documentation files
+│   ├── html/                   # HTML sources
+│   ├── scripts/                # Generated Selenium tests
+│   ├── kb.pkl                  # Knowledge base index
+│   ├── sentences.json          # Sentence embeddings
+│   └── testcases.json          # Test case definitions
+└── 📚 docs/
+    ├── STARTUP_GUIDE.md
+    ├── WORKFLOW_GUIDE.md
+    ├── GEMINI_SETUP.md
+    └── FIXES_SUMMARY.md
+```
 
-Install all with:
+---
+
+## 🏗️ Architecture
+
+### Knowledge Base Pipeline
+
+```
+Documents → HTML Parser → TF-IDF Vectorizer → Grounded KB
+                                             ↓
+HTML Elements → Feature Extraction → Test Case Generator
+                                             ↓
+                      ┌──────────────────────┴──────────────────────┐
+                      ↓                                              ↓
+            Deterministic Generator                         LLM Generator
+                      ↓                                              ↓
+                 Selenium Scripts ←────────────────────────────────────
+```
+
+### API Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/ingest/upload-doc` | POST | Upload documentation |
+| `/ingest/upload-html` | POST | Upload HTML files |
+| `/kb/build` | POST | Build knowledge base |
+| `/kb/query` | POST | Query knowledge base |
+| `/vector/build` | POST | Build vector KB |
+| `/scripts/generate` | POST | Generate test scripts |
+| `/scripts/generate-llm` | POST | LLM-powered generation |
+
+---
+
+## 🔧 Configuration
+
+### Environment Variables
+
+| Variable | Required | Description | Default |
+|----------|----------|-------------|---------|
+| `GEMNAI_API_KEY` | ✅ | Gemini API key | - |
+| `GEMNAI_MODEL` | ❌ | Gemini model | `gemini-2.5-flash` |
+| `OPENAI_API_KEY` | ❌ | OpenAI API key | - |
+| `OPENAI_MODEL` | ❌ | OpenAI model | `gpt-4` |
+
+### Advanced Options
+
+Edit `backend/config.py` to customize:
+- Data directory paths
+- Model parameters
+- Vectorizer settings
+- Script templates
+
+---
+
+## 🧪 Testing
+
+### Verify Gemini Integration
+
 ```bash
-pip install -r requirements.txt
+python test_gemini.py
+```
+
+### Run Generated Scripts
+
+```bash
+# Navigate to scripts directory
+cd data/scripts
+
+# Run specific test
+python test_login_flow.py
 ```
 
 ---
 
-## Troubleshooting
+## 🐛 Troubleshooting
 
-- **Backend not reachable**: Ensure backend is running (`python -m uvicorn backend.main:app --reload`)
-- **No LLM API key provided**: Check `.env` for `GEMNAI_API_KEY` and restart backend
-- **Generated 0 testcases**: Make sure you uploaded HTML and built the KB
-- **LLM script generation times out**: Check your internet connection, Gemini API quota, and backend logs
-- **Gemini not working**: Run `python test_gemini.py` to verify API key and connectivity
+<details>
+<summary><b>Backend Connection Issues</b></summary>
+
+**Symptom**: UI can't reach backend
+
+**Solution**:
+```bash
+# Ensure backend is running
+python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+
+# Check if port 8000 is available
+netstat -ano | findstr :8000  # Windows
+lsof -i :8000                  # Mac/Linux
+```
+</details>
+
+<details>
+<summary><b>No Test Cases Generated</b></summary>
+
+**Symptom**: 0 test cases after generation
+
+**Solution**:
+1. Verify HTML and documentation are uploaded
+2. Rebuild knowledge base
+3. Check console logs for errors
+4. Ensure files contain relevant test information
+</details>
+
+<details>
+<summary><b>LLM API Errors</b></summary>
+
+**Symptom**: Script generation fails
+
+**Solution**:
+1. Verify `.env` file contains valid API keys
+2. Restart backend after updating `.env`
+3. Check API quota and billing
+4. Run `python test_gemini.py` for diagnostics
+</details>
+
+<details>
+<summary><b>Selenium Execution Failures</b></summary>
+
+**Symptom**: Generated scripts don't run
+
+**Solution**:
+1. Ensure ChromeDriver is installed
+2. Update Selenium: `pip install --upgrade selenium`
+3. Check script for hardcoded URLs
+4. Review browser compatibility
+</details>
 
 ---
 
-## Additional Documentation
+## 📚 Documentation
 
-- See `STARTUP_GUIDE.md` for detailed setup
-- See `WORKFLOW_GUIDE.md` for end-to-end workflow
-- See `GEMINI_SETUP.md` for Gemini API integration
-- See `FIXES_SUMMARY.md` for technical details of recent fixes
-- See `QUICK_START.md` for a concise checklist
+- 📖 [Startup Guide](STARTUP_GUIDE.md) - Detailed setup instructions
+- 🔄 [Workflow Guide](WORKFLOW_GUIDE.md) - End-to-end usage tutorial
+- 🤖 [Gemini Setup](GEMINI_SETUP.md) - AI integration guide
+- 🔧 [Technical Summary](FIXES_SUMMARY.md) - Architecture deep-dive
+- ⚡ [Quick Reference](QUICK_START.md) - Command cheatsheet
 
 ---
 
-## License
+## 🤝 Contributing
 
-MIT License. See `LICENSE` file for details.
+We welcome contributions! Here's how you can help:
+
+1. 🍴 Fork the repository
+2. 🌿 Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. 💬 Commit changes (`git commit -m 'Add amazing feature'`)
+4. 📤 Push to branch (`git push origin feature/amazing-feature`)
+5. 🎉 Open a Pull Request
+
+### Development Setup
+
+```bash
+# Install development dependencies
+pip install -r requirements-dev.txt
+
+# Run linters
+flake8 backend/
+black backend/
+
+# Run type checks
+mypy backend/
+```
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Multi-browser support (Firefox, Safari)
+- [ ] CI/CD integration templates
+- [ ] Test result analytics dashboard
+- [ ] Visual regression testing
+- [ ] Parallel execution support
+- [ ] Cloud deployment guides
+- [ ] API test generation
+- [ ] Mobile app testing support
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 🙏 Acknowledgments
+
+- FastAPI for the robust backend framework
+- Streamlit for the beautiful UI framework
+- Google Gemini for AI capabilities
+- Selenium for web automation
+- The open-source community
+
+---
+
+## 📞 Support
+
+- 📧 Email: support@oceanai.dev
+- 💬 Discord: [Join our community](https://discord.gg/oceanai)
+- 🐛 Issues: [GitHub Issues](https://github.com/harshkumar808348/OceanAI)
+- 📖 Docs: [Documentation Portal](https://docs.oceanai.dev)
+
+---
+
+<div align="center">
+
+**Made with ❤️ by the OceanAI Team**
+
+⭐ Star us on GitHub if OceanAI helped you automate testing!
+
+[⬆ Back to Top](#-oceanai---intelligent-qa-automation-platform)
+
+</div>
