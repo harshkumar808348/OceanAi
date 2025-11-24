@@ -360,7 +360,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - 📧 Email: support@oceanai.dev
 - 💬 Discord: [Join our community](https://discord.gg/oceanai)
-- 🐛 Issues: [GitHub Issues](https://github.com/harshkumar808348/OceanAI)
+- 🐛 Issues: [GitHub Issues](https://github.com/yourusername/OceanAI/issues)
 - 📖 Docs: [Documentation Portal](https://docs.oceanai.dev)
 
 ---
